@@ -32,6 +32,3 @@ A quick map of the lab as it stands. This page gets updated when things move aro
 ## Write-ups
 
 - [[proxmox-and-immich]]
-
-> [!note] What isn't on this page
-> Internal addresses, hostnames and network names stay in my private notes. This page is the public version.
