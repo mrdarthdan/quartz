@@ -13,27 +13,28 @@ configuration:
     - templates
     - .obsidian
   theme:
+    # Dark navy base, amber/orange accents, cool slate grays.
     colors:
       lightMode:
-        light: "#fbf8f3"
-        lightgray: "#e7e0d6"
-        gray: "#8a8175"
-        darkgray: "#4a4440"
-        dark: "#2a2522"
-        secondary: "#b5562d"
-        tertiary: "#6f8f72"
-        highlight: rgba(181, 86, 45, 0.10)
-        textHighlight: "#f2c36b88"
+        light: "#f5f7fa"        # page background (cool off-white)
+        lightgray: "#dce2ea"    # borders
+        gray: "#8793a4"         # graph links, heavier borders
+        darkgray: "#364152"     # body text
+        dark: "#13213c"         # headings and icons (dark navy)
+        secondary: "#1d3d73"    # links (deep blue)
+        tertiary: "#d97a1e"     # hover and visited (orange)
+        highlight: rgba(29, 61, 115, 0.08)
+        textHighlight: "#f5a52455"
       darkMode:
-        light: "#181614"
-        lightgray: "#36312d"
-        gray: "#857c72"
-        darkgray: "#d8d1c8"
-        dark: "#efe9e2"
-        secondary: "#e08a5f"
-        tertiary: "#93b596"
-        highlight: rgba(224, 138, 95, 0.12)
-        textHighlight: "#b5862088"
+        light: "#0e1828"        # page background (dark navy)
+        lightgray: "#24324a"    # borders
+        gray: "#6d7c93"         # graph links, heavier borders
+        darkgray: "#d2d8e1"     # body text
+        dark: "#f1f4f8"         # headings and icons
+        secondary: "#f5a524"    # links (amber)
+        tertiary: "#ffc766"     # hover and visited (light amber)
+        highlight: rgba(245, 165, 36, 0.10)
+        textHighlight: "#f5a52455"
 
 plugins:
   - source: "@quartz-community/tag-list"
