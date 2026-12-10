@@ -1,0 +1,11 @@
+// Cloudflare Workers config for CrowderLab Notes.
+// Quartz builds the site into ./public; Wrangler uploads it as static assets.
+{
+  "name": "crowderlab-notes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
