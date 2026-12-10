@@ -1,0 +1,1 @@
+Anything in this folder is ignored by Quartz and never published. Keep the real IPs, hostnames, network names and passwords-adjacent notes here (or better, outside this repo entirely, since the GitHub repo itself is public).

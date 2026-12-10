@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# CrowderLab Notes - only the changes from Quartz's defaults live here.
+# Everything else comes from quartz.config.default.yaml, so Quartz upgrades flow through.
+extends: default
+
+configuration:
+  pageTitle: CrowderLab Notes
+  pageTitleSuffix: " | CrowderLab"
+  baseUrl: notes.crowderlab.net
+  analytics: null
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+  theme:
+    colors:
+      lightMode:
+        light: "#fbf8f3"
+        lightgray: "#e7e0d6"
+        gray: "#8a8175"
+        darkgray: "#4a4440"
+        dark: "#2a2522"
+        secondary: "#b5562d"
+        tertiary: "#6f8f72"
+        highlight: rgba(181, 86, 45, 0.10)
+        textHighlight: "#f2c36b88"
+      darkMode:
+        light: "#181614"
+        lightgray: "#36312d"
+        gray: "#857c72"
+        darkgray: "#d8d1c8"
+        dark: "#efe9e2"
+        secondary: "#e08a5f"
+        tertiary: "#93b596"
+        highlight: rgba(224, 138, 95, 0.12)
+        textHighlight: "#b5862088"
+
+plugins:
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/mrdarthdan/quartz
+        Discord Community: null
+        Dan Crowder Photography: https://dancrowder.blog
