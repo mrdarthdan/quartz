@@ -11,6 +11,7 @@ If you're after photos instead of servers, those live over at [dancrowder.blog](
 
 - [[lab-overview|The lab at a glance]]: what hardware runs what
 - [[proxmox-and-immich|Build: Proxmox, Docker and Immich]]: self-hosted photo backups on a mini PC
+- [[backup-dns-adguard|Build: A backup DNS server with AdGuard Home]]: a second Pi so DNS survives one going down
 
 ## How these notes are organized
 
