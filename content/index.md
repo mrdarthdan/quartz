@@ -10,8 +10,18 @@ If you're after photos instead of servers, those live over at [dancrowder.blog](
 ## Start here
 
 - [[lab-overview|The lab at a glance]]: what hardware runs what
+
+## Radio and timing
+
+- [[gps-time-server|Build: A GPS time server]]: the whole lab now runs on satellite time
+- [[adsb-flight-tracker|Build: An indoor ADS-B flight tracker]]: tracking planes over the Valley from inside the house
+- [[meshtastic-node|Build: A Meshtastic base station]]: off-grid messaging, and a fight with radio noise
+
+## Servers and services
+
 - [[proxmox-and-immich|Build: Proxmox, Docker and Immich]]: self-hosted photo backups on a mini PC
 - [[backup-dns-adguard|Build: A backup DNS server with AdGuard Home]]: a second Pi so DNS survives one going down
+- [[minecraft-server|Minecraft server setup]]: a controlled place for the kids to play
 
 ## How these notes are organized
 
