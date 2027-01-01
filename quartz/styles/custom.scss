@@ -1,3 +1,108 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// Logo and two-tone site name. The icon is the same file as the favicon.
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.15;
+
+  &::before {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--lightgray);
+    border-radius: 11px;
+    background: url("/static/icon.png") center / cover no-repeat;
+  }
+}
+
+.page-title a {
+  color: var(--dark);
+}
+
+// Colors the second word without changing the real title text. The generated
+// words have empty alt text, so screen readers still read the title once.
+// Keep the words in sync with pageTitle in quartz.config.yaml.
+@supports (content: "x" / "") {
+  .page-title a {
+    font-size: 0;
+
+    &::before,
+    &::after {
+      font-size: 1.5rem;
+      display: inline-block;
+    }
+
+    &::before {
+      content: "CrowderLab" / "";
+      margin-right: 0.4rem;
+    }
+
+    &::after {
+      content: "Notes" / "";
+      color: var(--secondary);
+    }
+  }
+}
+
+html:not([saved-theme="dark"]) .page-title a::after {
+  color: var(--tertiary);
+}
+
+@media (max-width: 600px) {
+  .page-title {
+    gap: 0.5rem;
+
+    &::before {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+
+    a::before,
+    a::after {
+      font-size: 1.15rem !important;
+    }
+  }
+}
+
+// Small section labels: monospace, spaced out and quieter than the notes.
+.explorer .title-button h2,
+.graph > h3,
+.toc .toc-header h3,
+.backlinks > h3,
+.recent-notes > h3 {
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--darkgray) 75%, var(--light));
+}
+
+// Accent color on the lower headings, so long write-ups are easier to scan.
+article h3 {
+  color: var(--secondary);
+}
+
+article h2 {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+
+// Dates and tags in the code font
+.content-meta,
+.recent-notes .meta {
+  font-family: var(--codeFont);
+  font-size: 0.82rem;
+}
+
+a.tag-link {
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
+}
