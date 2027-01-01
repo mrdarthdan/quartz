@@ -27,8 +27,8 @@ configuration:
         textHighlight: "#f5a52455"
       darkMode:
         light: "#0e1828"        # page background (dark navy)
-        lightgray: "#24324a"    # borders
-        gray: "#6d7c93"         # graph links, heavier borders
+        lightgray: "#2c3d5a"    # borders
+        gray: "#8e9bb0"         # graph links, heavier borders
         darkgray: "#d2d8e1"     # body text
         dark: "#f1f4f8"         # headings and icons
         secondary: "#f5a524"    # links (amber)

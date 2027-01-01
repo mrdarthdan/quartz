@@ -1,123 +1,56 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
-
-// Logo and two-tone site name. The icon is the same file as the favicon.
-.page-title {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  line-height: 1.15;
-
-  &::before {
-    content: "";
-    flex: none;
-    box-sizing: border-box;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--lightgray);
-    border-radius: 11px;
-    background: url("/static/icon.png") center / cover no-repeat;
-  }
+// CrowderLab Notes shares its look with dancrowder.blog and the vPages Build Notes: the same
+// 1280px page, 700px reading column, panels, sizes and labels. Colors come from
+// quartz.config.yaml. Change a shared value here and on the other two sites together.
+:root {
+  --panel: #ffffff;
+  --muted: #66748a;
+  --brand: #d97a1e;
+  --edge: clamp(1.25rem, 4vw, 3rem);
+  --bar: 42px;
 }
 
-.page-title a {
-  color: var(--dark);
+:root[saved-theme="dark"] {
+  --panel: #14213a;
+  --muted: #8e9bb0;
+  --brand: #f5a524;
 }
 
-// Colors the second word without changing the real title text. The generated
-// words have empty alt text, so screen readers still read the title once.
-// Keep the words in sync with pageTitle in quartz.config.yaml.
-@supports (content: "x" / "") {
-  .page-title a {
-    font-size: 0;
-
-    &::before,
-    &::after {
-      font-size: 1.5rem;
-      display: inline-block;
-    }
-
-    &::before {
-      content: "CrowderLab" / "";
-      margin-right: 0.4rem;
-    }
-
-    &::after {
-      content: "Notes" / "";
-      color: var(--secondary);
-    }
-  }
-}
-
-html:not([saved-theme="dark"]) .page-title a::after {
-  color: var(--tertiary);
-}
-
-@media (max-width: 600px) {
-  .page-title {
-    gap: 0.5rem;
-
-    &::before {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-    }
-
-    a::before,
-    a::after {
-      font-size: 1.15rem !important;
-    }
-  }
-}
-
-// Small section labels: monospace, spaced out and quieter than the notes.
-.explorer .title-button h2,
-.graph > h3,
-.toc .toc-header h3,
-.backlinks > h3,
-.recent-notes > h3 {
+@mixin label {
   font-family: var(--codeFont);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--darkgray) 75%, var(--light));
+  color: var(--muted);
 }
 
-// Accent color on the lower headings, so long write-ups are easier to scan.
-article h3 {
-  color: var(--secondary);
+@mixin panel {
+  border: 1px solid var(--lightgray);
+  border-radius: 14px;
+  background: var(--panel);
 }
 
-article h2 {
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--lightgray);
+html {
+  scroll-padding-top: calc(var(--bar) + 1.5rem);
 }
 
-// Dates and tags in the code font
-.content-meta,
-.recent-notes .meta {
-  font-family: var(--codeFont);
-  font-size: 0.82rem;
-}
+// ---------- The bar across the top that links Dan's sites (components/SiteBar.tsx)
 
-a.tag-link {
-  font-family: var(--codeFont);
-  font-size: 0.8rem;
-}
-
-// The bar across the top that links Dan's sites. Markup is in components/SiteBar.tsx.
 .site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   display: flex;
   align-items: stretch;
   gap: 1.5rem;
   box-sizing: border-box;
-  height: 42px;
-  padding: 0 2rem;
+  height: var(--bar);
+  padding-inline: max(var(--edge), calc((100% - 1280px) / 2));
   border-bottom: 1px solid var(--lightgray);
-  background: color-mix(in srgb, var(--lightgray) 45%, var(--light));
-  font-size: 0.95rem;
+  background: var(--panel);
+  font-size: 15px;
   white-space: nowrap;
 
   a,
@@ -127,11 +60,8 @@ a.tag-link {
   }
 
   .site-bar-label {
-    font-family: var(--codeFont);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--darkgray) 75%, var(--light));
+    @include label;
+    font-size: 12.5px;
   }
 
   a {
@@ -151,28 +81,618 @@ a.tag-link {
   }
 }
 
-// Line the bar up with the page, which is at most 1500px wide and centered.
-@media (min-width: 1500px) {
-  .site-bar {
-    padding-inline: calc((100% - 1500px) / 2 + 2rem);
-  }
-}
-
 @media (max-width: 600px) {
   .site-bar {
     gap: 1.25rem;
-    padding: 0 1rem;
+
+    .site-bar-label {
+      display: none;
+    }
+  }
+}
+
+// ---------- Page layout
+
+#quartz-root.page {
+  box-sizing: border-box;
+  max-width: calc(1280px + 2 * var(--edge));
+  padding-inline: var(--edge);
+
+  > #quartz-body {
+    padding: 0;
+    column-gap: 40px;
+    grid-template-columns: 250px minmax(0, 1fr) 250px;
+
+    @media all and ($tablet) {
+      grid-template-columns: 250px minmax(0, 1fr);
+    }
+
+    @media all and ($mobile) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
-  .site-bar .site-bar-label {
+  @media all and not ($mobile) {
+    .sidebar.left {
+      top: var(--bar);
+      height: calc(100vh - var(--bar));
+      padding: 31px 0 1.5rem;
+      gap: 1.25rem;
+    }
+
+    .page-header {
+      margin-top: 109px;
+    }
+  }
+
+  @media all and ($desktop) {
+    .sidebar.right {
+      top: var(--bar);
+      height: calc(100vh - var(--bar));
+      padding: 109px 0 1.5rem;
+      gap: 1.75rem;
+    }
+  }
+
+  @media all and ($mobile) {
+    .sidebar.left {
+      gap: 0.25rem;
+      padding-top: 20px;
+    }
+
+    .page-header {
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+// ---------- Logo and two-tone site name. The icon is the same file as the favicon.
+
+#quartz-root .page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    // Lightens the icon's background to the panel color, so its tile shows on the page.
+    background: #14213a url("/static/icon.png") center / cover no-repeat;
+    background-blend-mode: lighten;
+  }
+
+  a {
+    flex: none;
+    color: var(--dark);
+    white-space: nowrap;
+  }
+
+  @media all and ($mobile) {
+    gap: 8px;
+    height: 36px;
+    margin: 0;
+    font-size: 17px;
+
+    &::before {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+  }
+}
+
+// Colors the second word without changing the real title text. The generated
+// words have empty alt text, so screen readers still read the title once.
+// Keep the words in sync with pageTitle in quartz.config.yaml.
+@supports (content: "x" / "") {
+  #quartz-root .page-title a {
+    font-size: 0;
+
+    &::before,
+    &::after {
+      font-size: 22px;
+      display: inline-block;
+
+      @media all and ($mobile) {
+        font-size: 17px;
+      }
+    }
+
+    &::before {
+      content: "CrowderLab" / "";
+      margin-right: 0.28em;
+    }
+
+    &::after {
+      content: "Notes" / "";
+      color: var(--brand);
+    }
+  }
+}
+
+// ---------- Left sidebar
+
+#quartz-root {
+  .search {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .search > .search-button {
+    box-sizing: border-box;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--panel);
+    font-size: 15px;
+  }
+
+  .search > .search-button > p {
+    color: var(--muted);
+  }
+
+  .explorer .title-button h2,
+  .graph > h3,
+  .toc .toc-header h3,
+  .backlinks > h3,
+  .recent-notes > h3 {
+    @include label;
+    margin: 0;
+  }
+
+  .explorer-content {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .explorer-content ul li {
+    margin-block: 0.35rem;
+  }
+
+  .explorer-content ul li > a {
+    font-weight: 400;
+    color: var(--darkgray);
+    opacity: 1;
+  }
+
+  .explorer-content ul li > a:hover {
+    color: var(--dark);
+  }
+
+  .explorer-content ul li > a.active {
+    font-weight: 500;
+    color: var(--brand);
+  }
+
+  .explorer-content .folder-container a,
+  .explorer-content .folder-container button {
+    font-family: var(--headerFont);
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+@media all and ($mobile) {
+  // Only the magnifying glass fits beside the site name.
+  #quartz-root .search {
+    min-width: 0;
+  }
+
+  #quartz-root .search > .search-button {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  #quartz-root .search > .search-button > p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  // The menu covers the whole screen under the bar, with its close button on top of it.
+  #quartz-root .left.sidebar .explorer .explorer-content {
+    z-index: 40;
+    padding: calc(4rem + var(--bar)) 1.25rem 2rem;
+    font-size: 17px;
+  }
+}
+
+// ---------- Right sidebar
+
+#quartz-root {
+  .graph > .graph-outer {
+    @include panel;
+    height: 200px;
+    margin: 0.6rem 0 0;
+  }
+
+  ul.toc-content.overflow,
+  .backlinks > ul.overflow {
+    margin: 0.6rem 0 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  ul.toc-content.overflow > li,
+  .backlinks > ul.overflow > li {
+    margin-block: 0.35rem;
+  }
+
+  ul.toc-content.overflow > li > a {
+    font-weight: 500;
+    color: var(--darkgray);
+    opacity: 0.85;
+  }
+
+  .backlinks > ul.overflow > li > a {
+    font-weight: 500;
+  }
+}
+
+// ---------- Top of a note: where it is, its title, its date, its properties
+
+#quartz-root .page-header > .popover-hint {
+  display: flex;
+  flex-direction: column;
+
+  > * {
+    order: 3;
+  }
+
+  > .breadcrumb-container {
+    order: 0;
+    margin: 0 0 1.1rem;
+    font-size: 15px;
+    line-height: 1.4;
+
+    a {
+      font-weight: 500;
+    }
+
+    p {
+      color: var(--muted);
+    }
+  }
+
+  > .article-title {
+    order: 1;
+    margin: 0;
+    font-size: 2.25rem;
+    line-height: 1.19;
+    letter-spacing: -0.01em;
+  }
+
+  > .content-meta {
+    order: 2;
+    margin: 1.1rem 0 0;
+    font-family: var(--codeFont);
+    font-size: 0.8125rem;
+    color: var(--muted);
+
+    > :not(:last-child) {
+      margin-right: 0;
+    }
+
+    > :not(:last-child)::after {
+      content: "\00a0\00b7\00a0";
+      white-space: pre;
+    }
+  }
+
+  // The tags are already in the properties panel.
+  > .note-properties ~ .tags {
     display: none;
   }
 }
 
-// The phone menu covers the whole screen, with its close button on top. The bar pushes
-// that button down 42px, so the list has to start 42px lower too.
-@media all and ($mobile) {
-  .left.sidebar .explorer .explorer-content {
-    padding-top: calc(4rem + 42px);
+#quartz-root .note-properties {
+  @include panel;
+  margin: 1.25rem 0 0;
+  padding: 1.1rem 1.25rem;
+  font-size: 15px;
+
+  .note-properties-header {
+    @include label;
+    padding: 0;
+  }
+
+  &[open] > .note-properties-header {
+    border: 0;
+  }
+
+  .collapse-indicator,
+  .note-properties-title {
+    color: inherit;
+  }
+
+  .note-properties-count,
+  .metadata-property-icon {
+    display: none;
+  }
+
+  .metadata-content {
+    margin-top: 0.6rem;
+  }
+
+  .note-properties-row {
+    align-items: flex-start;
+    gap: 12px;
+    border: 0;
+    padding: 0.25rem 0;
+  }
+
+  .note-properties-key,
+  .note-properties-value {
+    border: 0;
+    padding: 0;
+    line-height: 1.55;
+  }
+
+  .note-properties-key {
+    flex: 0 0 92px;
+    width: 92px;
+    min-width: 0;
+    font-family: var(--codeFont);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  // The tags inside have the pill shape already.
+  .multi-select-pill {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+
+  .multi-select-container {
+    gap: 8px;
+  }
+
+  .note-properties-value {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// Tags look the same wherever they are
+#quartz-root a.tag-link {
+  display: inline-block;
+  margin: 0;
+  border-radius: 8px;
+  padding: 0.15rem 0.5rem;
+  background: var(--highlight);
+  font-family: var(--codeFont);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+// ---------- The note itself
+
+#quartz-root article {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+
+  p,
+  ul,
+  ol,
+  table,
+  blockquote {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  h2 {
+    margin: 2.25rem 0 1rem;
+    font-size: 1.625rem;
+    line-height: 1.27;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    margin: 1.75rem 0 0.75rem;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    color: var(--secondary);
+  }
+
+  a.internal:not(.tag-link) {
+    background: none;
+    padding: 0;
+  }
+
+  a:not(.tag-link):not([role="anchor"]) {
+    font-weight: 500;
+  }
+
+  table {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  figure[data-rehype-pretty-code-figure] > pre,
+  .markdown-rendered > div > pre,
+  > pre,
+  blockquote:not(.callout) {
+    @include panel;
+  }
+
+  figure[data-rehype-pretty-code-figure] > pre {
+    padding: 0.9rem 0.25rem;
+  }
+
+  blockquote:not(.callout) {
+    padding: 0.9rem 1.25rem;
+  }
+
+  img {
+    border-radius: 10px;
+  }
+}
+
+// The home page is a list of places to go, so its lists are cards.
+body[data-slug="index"] #quartz-root article ul {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    @include panel;
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+  }
+
+  > li:hover {
+    border-color: var(--muted);
+  }
+}
+
+// ---------- After the note
+
+#quartz-root .center > hr {
+  display: none;
+}
+
+#quartz-root .recent-notes {
+  margin-top: 3.5rem;
+  overflow: visible;
+
+  > ul.recent-ul {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+    overflow: visible;
+  }
+
+  > ul.recent-ul > li {
+    @include panel;
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .desc > h3 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .desc > h3 > a {
+    padding: 0;
+    color: var(--dark);
+  }
+
+  .desc > h3 > a:hover {
+    color: var(--secondary);
+  }
+
+  .section > .meta {
+    margin: 0.5rem 0 0;
+    font-family: var(--codeFont);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  .section > .tags:not(:empty) {
+    display: flex;
+    margin: 0.7rem 0 0;
+  }
+}
+
+// Folder and tag pages list their notes the same way
+#quartz-root article ul.section-ul .desc > h3 > a:not(:hover) {
+  color: var(--dark);
+}
+
+#quartz-root ul.section-ul {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0;
+
+  > li.section-li {
+    @include panel;
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+  }
+
+  > li.section-li > .section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .desc {
+    order: -1;
+  }
+
+  .desc > h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .desc > h3 > a {
+    padding: 0;
+    background: none;
+    color: var(--dark);
+  }
+
+  .desc > h3 > a:hover {
+    color: var(--secondary);
+  }
+
+  .meta {
+    margin: 0;
+    font-family: var(--codeFont);
+    font-size: 0.8125rem;
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  li.section-li > .section > .tags {
+    display: flex;
+    justify-content: flex-start;
+  }
+}
+
+#quartz-root footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin: 4rem 0 2rem;
+  border-top: 1px solid var(--lightgray);
+  padding-top: 1rem;
+  font-size: 15px;
+  color: var(--muted);
+  opacity: 1;
+
+  p,
+  ul {
+    margin: 0;
+  }
+
+  a {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  a:hover {
+    color: var(--secondary);
   }
 }

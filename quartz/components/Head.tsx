@@ -114,6 +114,12 @@ export default (() => {
         <meta name="generator" content="Quartz" />
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
+        {/* Start in dark mode, like Dan's other sites. The toggle still remembers a choice. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{localStorage.getItem("theme")||localStorage.setItem("theme","dark")}catch{}`,
+          }}
+        />
         {js
           .filter((resource) => resource.loadTime === "beforeDOMReady")
           .map((res) => JSResourceToScriptElement(res, true))}
