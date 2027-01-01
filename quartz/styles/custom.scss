@@ -36,6 +36,13 @@ html {
   scroll-padding-top: calc(var(--bar) + 1.5rem);
 }
 
+// Slim scrollbars in the site's own colors
+html,
+#quartz-root * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray) transparent;
+}
+
 // ---------- The bar across the top that links Dan's sites (components/SiteBar.tsx)
 
 .site-bar {
