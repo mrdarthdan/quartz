@@ -106,3 +106,65 @@ a.tag-link {
   font-family: var(--codeFont);
   font-size: 0.8rem;
 }
+
+// The bar across the top that links Dan's sites. Markup is in components/SiteBar.tsx.
+.site-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  height: 42px;
+  padding: 0 2rem;
+  border-bottom: 1px solid var(--lightgray);
+  background: color-mix(in srgb, var(--lightgray) 45%, var(--light));
+  font-size: 0.95rem;
+  white-space: nowrap;
+
+  a,
+  .site-bar-label {
+    display: flex;
+    align-items: center;
+  }
+
+  .site-bar-label {
+    font-family: var(--codeFont);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--darkgray) 75%, var(--light));
+  }
+
+  a {
+    box-sizing: border-box;
+    border-block: 2px solid transparent;
+    font-weight: 600;
+    color: var(--darkgray);
+  }
+
+  a:hover {
+    color: var(--secondary);
+  }
+
+  a[aria-current] {
+    border-bottom-color: #f5a524;
+    color: var(--secondary);
+  }
+}
+
+// Line the bar up with the page, which is at most 1500px wide and centered.
+@media (min-width: 1500px) {
+  .site-bar {
+    padding-inline: calc((100% - 1500px) / 2 + 2rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .site-bar {
+    gap: 1.25rem;
+    padding: 0 1rem;
+  }
+
+  .site-bar .site-bar-label {
+    display: none;
+  }
+}

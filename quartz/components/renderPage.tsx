@@ -1,6 +1,7 @@
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
+import SiteBarConstructor from "./SiteBar"
 import { siteBasePath } from "../util/basePath"
 import {
   CSSResource,
@@ -449,6 +450,7 @@ export function renderPage(
     sidebars,
   } = components
   const Body = BodyConstructor()
+  const SiteBar = SiteBarConstructor()
   const frame = resolveFrame(frameName)
 
   const lang = componentData.fileData.frontmatter?.lang ?? cfg.locale?.split("-")[0] ?? "en"
@@ -460,6 +462,7 @@ export function renderPage(
       <Head {...componentData} />
       <body data-slug={slug} data-basepath={basePath}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
+        <SiteBar {...componentData} />
         <div id="quartz-root" class="page" data-frame={frame.name}>
           <Body {...componentData}>
             {[
