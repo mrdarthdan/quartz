@@ -168,3 +168,11 @@ a.tag-link {
     display: none;
   }
 }
+
+// The phone menu covers the whole screen, with its close button on top. The bar pushes
+// that button down 42px, so the list has to start 42px lower too.
+@media all and ($mobile) {
+  .left.sidebar .explorer .explorer-content {
+    padding-top: calc(4rem + 42px);
+  }
+}
